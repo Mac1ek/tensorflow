@@ -1,0 +1,121 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Projects\\tensorflow\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|D:\\Projects\\tensorflow\\visualization.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|solutionrelative:visualization.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|D:\\Projects\\tensorflow\\USAGE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|solutionrelative:USAGE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|D:\\Projects\\tensorflow\\test_basic.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|solutionrelative:test_basic.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|D:\\Projects\\tensorflow\\prediction.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|solutionrelative:prediction.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|D:\\Projects\\tensorflow\\evaluation.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|solutionrelative:evaluation.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "USAGE.md",
+              "DocumentMoniker": "D:\\Projects\\tensorflow\\USAGE.md",
+              "RelativeDocumentMoniker": "USAGE.md",
+              "ToolTip": "D:\\Projects\\tensorflow\\USAGE.md",
+              "RelativeToolTip": "USAGE.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-01-26T20:14:50.209Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "prediction.py",
+              "DocumentMoniker": "D:\\Projects\\tensorflow\\prediction.py",
+              "RelativeDocumentMoniker": "prediction.py",
+              "ToolTip": "D:\\Projects\\tensorflow\\prediction.py",
+              "RelativeToolTip": "prediction.py",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-01-26T20:14:34.723Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "evaluation.py",
+              "DocumentMoniker": "D:\\Projects\\tensorflow\\evaluation.py",
+              "RelativeDocumentMoniker": "evaluation.py",
+              "ToolTip": "D:\\Projects\\tensorflow\\evaluation.py",
+              "RelativeToolTip": "evaluation.py",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-01-26T20:14:32.291Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:3:0:{e8b06f52-6d01-11d2-aa7d-00c04f990343}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:2:0:{e8b06f52-6d01-11d2-aa7d-00c04f990343}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{e8b06f52-6d01-11d2-aa7d-00c04f990343}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "test_basic.py",
+              "DocumentMoniker": "D:\\Projects\\tensorflow\\test_basic.py",
+              "RelativeDocumentMoniker": "test_basic.py",
+              "ToolTip": "D:\\Projects\\tensorflow\\test_basic.py",
+              "RelativeToolTip": "test_basic.py",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-01-26T20:14:26.795Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "visualization.py",
+              "DocumentMoniker": "D:\\Projects\\tensorflow\\visualization.py",
+              "RelativeDocumentMoniker": "visualization.py",
+              "ToolTip": "D:\\Projects\\tensorflow\\visualization.py",
+              "RelativeToolTip": "visualization.py",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-01-26T20:14:03.176Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+﻿"""
+Moduł do predykcji na nowych obrazach Fashion-MNIST
+Umożliwia klasyfikację pojedynczych obrazów oraz wsadową predykcję
+"""
+
+import numpy as np
+import matplotlib.pyplot as plt
+from PIL import Image
+import os
+import tensorflow as tf_module
+CLASS_NAMES = tf_module.CLASS_NAMES
+
+
+def load_trained_model(model_path='models/fashion_mnist_model.keras'):
+    """
+    Wczytuje wytrenowany model z pliku
+    
+    Args:
+        model_path: ścieżka do pliku modelu
+    
+    Returns:
+        model: wczytany model Keras
+    """
+    return tf_module.load_trained_model(model_path)
+
+
+def preprocess_image(image_path, target_size=(28, 28)):
+    """
+    Przygotowuje obraz do predykcji
+    - Wczytuje obraz
+    - Konwertuje do skali szarości
+    - Zmienia rozmiar do 28x28
+    - Normalizuje wartości pikseli
+    
+    Args:
+        image_path: ścieżka do obrazu
+        target_size: docelowy rozmiar (domyślnie 28x28)
+    
+    Returns:
+        numpy.ndarray: przygotowany obraz gotowy do predykcji
+    """
+    # Wczytanie obrazu
+    img = Image.open(image_path)
+    
+    # Konwersja do skali szarości
+    img = img.convert('L')
+    
+    # Zmiana rozmiaru
+    img = img.resize(target_size, Image.Resampling.LANCZOS)
+    
+    # Konwersja do array
+    img_array = np.array(img)
+    
+    # Inwersja kolorów jeśli tło jest białe (Fashion-MNIST ma czarne tło)
+    if np.mean(img_array) > 127:
+        img_array = 255 - img_array
+    
+    # Normalizacja do zakresu [0, 1]
+    img_array = img_array.astype('float32') / 255.0
+    
+    # Dodanie wymiarów (1, 28, 28, 1) - batch size i channel
+    img_array = np.expand_dims(img_array, axis=-1)
+    img_array = np.expand_dims(img_array, axis=0)
+    
+    return img_array
+
+
+    """
+    Wczytuje wytrenowany model z pliku
+    
+    Args:
+        model_path: ścieżka do pliku modelu
+    
+    Returns:
+        model: wczytany model Keras
+    """
+    return tf_module.load_trained_model(model_path)
+
+
+def predict_single_image(model, image_path, show_visualization=True):
+    """
+    Wykonuje predykcję dla pojedynczego obrazu
+    
+    Args:
+        model: wytrenowany model
+        image_path: ścieżka do obrazu
+        show_visualization: czy pokazać wizualizację (domyślnie True)
+    
+    Returns:
+        tuple: (predicted_class, confidence, all_probabilities)
+    """
+    # Przygotowanie obrazu
+    img_array = preprocess_image(image_path)
+    
+    # Predykcja
+    predictions = model.predict(img_array, verbose=0)
+    predicted_class = np.argmax(predictions[0])
+    confidence = predictions[0][predicted_class]
+    
+    # Wyświetlenie wyniku
+    print("\n" + "="*60)
+    print(f"PREDYKCJA DLA OBRAZU: {os.path.basename(image_path)}")
+    print("="*60)
+    print(f"Przewidziana klasa: {CLASS_NAMES[predicted_class]}")
+    print(f"Pewność predykcji: {confidence*100:.2f}%")
+    print("-"*60)
+    print("Prawdopodobieństwa dla wszystkich klas:")
+    for i, prob in enumerate(predictions[0]):
+        bar = '█' * int(prob * 30)
+        print(f"  {CLASS_NAMES[i]:<15} {prob*100:5.2f}% {bar}")
+    print("="*60)
+    
+    # Wizualizacja
+    if show_visualization:
+        visualize_prediction(img_array[0], predicted_class, confidence, predictions[0])
+    
+    return predicted_class, confidence, predictions[0]
+
+
+def predict_batch(model, image_paths, save_results=True):
+    """
+    Wykonuje predykcję dla wielu obrazów
+    
+    Args:
+        model: wytrenowany model
+        image_paths: lista ścieżek do obrazów
+        save_results: czy zapisać wyniki do pliku
+    
+    Returns:
+        list: lista wyników (predicted_class, confidence) dla każdego obrazu
+    """
+    results = []
+    
+    print(f"\n{'='*60}")
+    print(f"PREDYKCJA WSADOWA - {len(image_paths)} OBRAZÓW")
+    print(f"{'='*60}\n")
+    
+    for i, image_path in enumerate(image_paths, 1):
+        print(f"[{i}/{len(image_paths)}] Przetwarzanie: {os.path.basename(image_path)}")
+        
+        try:
+            img_array = preprocess_image(image_path)
+            predictions = model.predict(img_array, verbose=0)
+            predicted_class = np.argmax(predictions[0])
+            confidence = predictions[0][predicted_class]
+            
+            results.append({
+                'image_path': image_path,
+                'predicted_class': predicted_class,
+                'class_name': CLASS_NAMES[predicted_class],
+                'confidence': confidence
+            })
+            
+            print(f"  → {CLASS_NAMES[predicted_class]} (pewność: {confidence*100:.2f}%)")
+            
+        except Exception as e:
+            print(f"  ✗ Błąd: {str(e)}")
+            results.append({
+                'image_path': image_path,
+                'error': str(e)
+            })
+    
+    print(f"\n{'='*60}")
+    print(f"PREDYKCJA ZAKOŃCZONA")
+    print(f"{'='*60}")
+    
+    # Zapisanie wyników
+    if save_results:
+        save_prediction_results(results)
+    
+    return results
+
+
+def visualize_prediction(image, predicted_class, confidence, probabilities):
+    """
+    Wizualizuje wynik predykcji
+    
+    Args:
+        image: obraz (28, 28, 1)
+        predicted_class: przewidziana klasa
+        confidence: pewność predykcji
+        probabilities: prawdopodobieństwa dla wszystkich klas
+    """
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+    fig.suptitle('Wynik predykcji', fontsize=16, fontweight='bold')
+    
+    # Wyświetlenie obrazu
+    ax1.imshow(image.squeeze(), cmap='gray')
+    ax1.set_title(f'Obraz wejściowy\n\nPrzedykcja: {CLASS_NAMES[predicted_class]}\n'
+                  f'Pewność: {confidence*100:.1f}%',
+                  fontsize=12, fontweight='bold')
+    ax1.axis('off')
+    
+    # Wykres prawdopodobieństw
+    y_pos = np.arange(len(CLASS_NAMES))
+    colors = ['green' if i == predicted_class else 'steelblue' 
+             for i in range(len(CLASS_NAMES))]
+    
+    bars = ax2.barh(y_pos, probabilities * 100, color=colors, alpha=0.7)
+    ax2.set_yticks(y_pos)
+    ax2.set_yticklabels(CLASS_NAMES)
+    ax2.set_xlabel('Prawdopodobieństwo (%)', fontsize=11)
+    ax2.set_title('Rozkład prawdopodobieństw', fontsize=12, fontweight='bold')
+    ax2.grid(axis='x', alpha=0.3)
+    
+    # Dodanie wartości na słupkach
+    for bar in bars:
+        width = bar.get_width()
+        ax2.text(width, bar.get_y() + bar.get_height()/2.,
+                f'{width:.1f}%',
+                ha='left', va='center', fontsize=9, fontweight='bold')
+    
+    plt.tight_layout()
+    plt.savefig('visualizations/last_prediction.png', dpi=150, bbox_inches='tight')
+    plt.show()
+
+
+def save_prediction_results(results, output_path='results/predictions.txt'):
+    """
+    Zapisuje wyniki predykcji do pliku tekstowego
+    
+    Args:
+        results: lista wyników predykcji
+        output_path: ścieżka do pliku wyjściowego
+    """
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    
+    with open(output_path, 'w', encoding='utf-8') as f:
+        f.write("WYNIKI PREDYKCJI - FASHION MNIST\n")
+        f.write("="*70 + "\n\n")
+        
+        for i, result in enumerate(results, 1):
+            f.write(f"{i}. Obraz: {os.path.basename(result['image_path'])}\n")
+            
+            if 'error' in result:
+                f.write(f"   Błąd: {result['error']}\n")
+            else:
+                f.write(f"   Klasa: {result['class_name']}\n")
+                f.write(f"   Pewność: {result['confidence']*100:.2f}%\n")
+            
+            f.write("\n")
+        
+        f.write("="*70 + "\n")
+    
+    print(f"\nWyniki zapisane do: {output_path}")
+
+
+def predict_from_array(model, image_array, show_visualization=True):
+    """
+    Wykonuje predykcję dla obrazu w postaci numpy array
+    
+    Args:
+        model: wytrenowany model
+        image_array: obraz jako numpy array (28, 28) lub (28, 28, 1)
+        show_visualization: czy pokazać wizualizację
+    
+    Returns:
+        tuple: (predicted_class, confidence, all_probabilities)
+    """
+    # Przygotowanie wymiarów
+    if image_array.ndim == 2:
+        image_array = np.expand_dims(image_array, axis=-1)
+    if image_array.ndim == 3:
+        image_array = np.expand_dims(image_array, axis=0)
+    
+    # Normalizacja jeśli potrzebna
+    if image_array.max() > 1.0:
+        image_array = image_array.astype('float32') / 255.0
+    
+    # Predykcja
+    predictions = model.predict(image_array, verbose=0)
+    predicted_class = np.argmax(predictions[0])
+    confidence = predictions[0][predicted_class]
+    
+    print(f"\nPrzewidziana klasa: {CLASS_NAMES[predicted_class]}")
+    print(f"Pewność: {confidence*100:.2f}%")
+    
+    if show_visualization:
+        visualize_prediction(image_array[0], predicted_class, confidence, predictions[0])
+    
+    return predicted_class, confidence, predictions[0]
+
+
+def predict_with_top_k(model, image_path, top_k=3):
+    """
+    Wykonuje predykcję i zwraca top-k najbardziej prawdopodobnych klas
+    
+    Args:
+        model: wytrenowany model
+        image_path: ścieżka do obrazu
+        top_k: liczba top klas do zwrócenia
+    
+    Returns:
+        list: lista krotek (class_index, class_name, probability)
+    """
+    # Przygotowanie obrazu
+    img_array = preprocess_image(image_path)
+    
+    # Predykcja
+    predictions = model.predict(img_array, verbose=0)[0]
+    
+    # Posortowanie klas według prawdopodobieństwa
+    top_indices = np.argsort(predictions)[::-1][:top_k]
+    
+    print(f"\n{'='*60}")
+    print(f"TOP-{top_k} PREDYKCJE DLA: {os.path.basename(image_path)}")
+    print(f"{'='*60}")
+    
+    results = []
+    for rank, idx in enumerate(top_indices, 1):
+        prob = predictions[idx]
+        results.append((idx, CLASS_NAMES[idx], prob))
+        
+        bar = '█' * int(prob * 30)
+        print(f"{rank}. {CLASS_NAMES[idx]:<15} {prob*100:5.2f}% {bar}")
+    
+    print(f"{'='*60}")
+    
+    return results
+
+
+def interactive_prediction(model):
+    """
+    Tryb interaktywny - użytkownik podaje ścieżki do obrazów
+    
+    Args:
+        model: wytrenowany model
+    """
+    print("\n" + "="*60)
+    print("TRYB INTERAKTYWNY PREDYKCJI")
+    print("="*60)
+    print("Podaj ścieżkę do obrazu (lub 'q' aby zakończyć)")
+    print()
+    
+    while True:
+        image_path = input("Ścieżka do obrazu: ").strip()
+        
+        if image_path.lower() == 'q':
+            print("Zakończenie trybu interaktywnego.")
+            break
+        
+        if not os.path.exists(image_path):
+            print(f"✗ Plik nie istnieje: {image_path}")
+            continue
+        
+        try:
+            predict_single_image(model, image_path, show_visualization=False)
+        except Exception as e:
+            print(f"✗ Błąd podczas predykcji: {str(e)}")
+        
+        print()
+
+
+if __name__ == "__main__":
+    import os
+    
+    # Utworzenie katalogów
+    os.makedirs('visualizations', exist_ok=True)
+    os.makedirs('results', exist_ok=True)
+    
+    print("Moduł predykcji gotowy do użycia!")
+    print("\nDostępne funkcje:")
+    print("  - predict_single_image(): predykcja dla jednego obrazu")
+    print("  - predict_batch(): predykcja dla wielu obrazów")
+    print("  - predict_from_array(): predykcja z numpy array")
+    print("  - predict_with_top_k(): top-k najbardziej prawdopodobnych klas")
+    print("  - interactive_prediction(): tryb interaktywny")
+    print("\nPrzykład użycia:")
+    print("  model = load_trained_model('models/fashion_mnist_model.keras')")
+    print("  predict_single_image(model, 'sciezka/do/obrazu.png')")

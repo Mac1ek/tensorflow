@@ -1,0 +1,225 @@
+﻿1. Wprowadzenie
+
+Celem projektu jest praktyczne zastosowanie metod uczenia głębokiego (Deep Learning)
+do rozwiązania problemu rozpoznawania obiektów na obrazach. W ostatnich latach analiza
+obrazu stała się jednym z najważniejszych kierunków rozwoju sztucznej inteligencji, ponieważ
+pozwala automatyzować zadania, które wcześniej wymagały oceny człowieka (np. klasyfikacja
+produktów, wykrywanie wad, identyfikacja obiektów w monitoringu). W ramach tego
+sprawozdania skupiono się na zadaniu automatycznej klasyfikacji obrazów odzieży – na
+podstawie obrazu wejściowego model ma przewidzieć, jakiego typu element garderoby
+przedstawia grafika.
+Wybrane podejście opiera się na Konwolucyjnych Sieciach Neuronowych (CNN), które są
+standardem w zadaniach wizji komputerowej. CNN potrafią automatycznie uczyć się cech
+obrazu (krawędzie, kształty, tekstury, bardziej złożone wzorce) bez konieczności ręcznego
+projektowania deskryptorów. W raporcie przedstawiono: definicję problemu, zastosowane
+narzędzia, ogólny przebieg przygotowania danych i budowy modelu oraz sposób oceny
+skuteczności.
+Z perspektywy praktycznej, tego typu klasyfikacja ma szerokie zastosowanie m.in. w:
+• e-commerce (automatyczne tagowanie i kategoryzacja produktów, kontrola jakości
+zdjęć),
+• logistyce i magazynach (rozpoznawanie typów obiektów na taśmach produkcyjnych),
+• systemach rekomendacji (łączenie rozpoznanej kategorii z profilem użytkownika),
+• automatyzacji procesów biznesowych (szybsza i bardziej spójna klasyfikacja zasobów
+wizualnych).
+
+2. Definicja problemu
+
+Opis problemu:
+Zadanie polega na zbudowaniu modelu, który dla obrazu wejściowego (bitmapy) przypisze
+jedną etykietę z określonego zbioru klas. W rozważanym przypadku obraz przedstawia
+element odzieży (np. koszulka, spodnie, but). Model otrzymuje obraz w postaci macierzy
+pikseli i ma zwrócić najbardziej prawdopodobną kategorię.
+Rodzaj problemu:
+Jest to nadzorowana klasyfikacja wieloklasowa (multi-class supervised classification):
+• nadzorowana, ponieważ dysponujemy etykietami “prawidłowych odpowiedzi” dla
+obrazów treningowych,
+• wieloklasowa, ponieważ model wybiera jedną z wielu klas (nie tylko “tak/nie”).
+Wejście i wyjście modelu (intuicyjnie):
+• Wejście: obraz (np. w skali szarości) o ustalonym rozmiarze, zamieniony na wartości
+liczbowe (piksele).
+• Wyjście: wektor prawdopodobieństw (po jednym dla każdej klasy), a decyzją jest klasa
+o największym prawdopodobieństwie.
+Dlaczego to zadanie jest istotne?
+Klasyfikacja obrazów jest podstawą wielu systemów opartych o AI. W kontekście odzieży i
+produktów:
+• ręczna kategoryzacja jest czasochłonna i podatna na błędy,
+• automatyczna klasyfikacja przyspiesza procesy i poprawia spójność danych,
+• umożliwia skalowanie systemu (duże sklepy, duże katalogi zdjęć).
+Najważniejsze wyzwania problemu:
+• obrazy mogą być niskiej jakości lub o niskiej rozdzielczości,
+• klasy mogą być wizualnie podobne (np. koszula vs. t-shirt, but sportowy vs. półbut),
+• model może się przeuczać (overfitting), jeśli jest zbyt złożony względem danych,
+• konieczne jest odpowiednie przygotowanie danych (np. normalizacja), aby uczenie
+było stabilne.
+Kryterium sukcesu:
+Model uznaje się za skuteczny, jeśli osiąga wysoką jakość predykcji na danych niewidzianych
+wcześniej (zbiór testowy), mierzonych metrykami typu accuracy oraz (opcjonalnie)
+precision/recall/F1 dla poszczególnych klas.
+
+
+3. Użyte narzędzia i biblioteki
+
+W projekcie wykorzystano framework TensorFlow, który stanowi kompletne środowisko do
+budowy, trenowania oraz uruchamiania modeli uczenia maszynowego, w szczególności sieci
+neuronowych. TensorFlow umożliwia przeprowadzenie całego procesu w jednym ekosystemie:
+od wczytania danych, przez przygotowanie wejścia i definicję architektury modelu, aż po
+trenowanie, walidację oraz ocenę jakości działania.
+W ramach TensorFlow wykorzystano jego moduły przeznaczone do uczenia głębokiego, które
+pozwalają:
+• definiować warstwy sieci (np. warstwy konwolucyjne, w pełni połączone, normalizację,
+dropout),
+• konfigurować proces uczenia (funkcja straty, optymalizator, metryki, liczba epok,
+rozmiar batcha),
+• trenować model na zbiorze treningowym i monitorować wynik na zbiorze
+walidacyjnym,
+• zapisywać oraz wczytywać wytrenowany model w celu późniejszych testów lub
+wdrożenia.
+Dobór TensorFlow uzasadniono tym, że jest to rozwiązanie powszechnie stosowane w
+praktyce, dobrze udokumentowane, skalowalne oraz wspierane sprzętowo (CPU/GPU), co
+ułatwia zarówno eksperymenty, jak i ewentualną rozbudowę projektu w przyszłości.
+
+
+---
+
+# IMPLEMENTACJA SYSTEMU
+
+## 📦 Struktura projektu
+
+System został zaimplementowany w następujących modułach:
+
+### 1. **tensorflow.py** - Główny moduł modelu CNN
+- `load_fashion_mnist()` - wczytanie zbioru Fashion-MNIST
+- `preprocess_data()` - normalizacja i przygotowanie danych
+- `create_deep_cnn_model()` - budowa głębokiej architektury CNN (5 bloków konwolucyjnych)
+- `train_model()` - trening z callback'ami (ModelCheckpoint, EarlyStopping, ReduceLROnPlateau)
+- `load_trained_model()` - wczytanie zapisanego modelu
+- `evaluate_model()` - podstawowa ocena accuracy i loss
+
+### 2. **visualization.py** - Moduł wizualizacji
+- `plot_sample_images()` - wyświetlanie przykładowych obrazów z datasetu
+- `plot_class_distribution()` - rozkład klas w zbiorach train/val/test
+- `plot_training_history()` - krzywe accuracy i loss podczas treningu
+- `plot_sample_predictions()` - przykładowe predykcje z prawdziwymi etykietami
+- `plot_learning_rate_schedule()` - harmonogram learning rate
+- `visualize_feature_maps()` - wizualizacja map cech z warstw konwolucyjnych
+
+### 3. **evaluation.py** - Szczegółowa ocena modelu
+- `calculate_detailed_metrics()` - precision, recall, F1-score dla każdej klasy
+- `plot_confusion_matrix()` - macierz pomyłek (liczby i procenty)
+- `plot_metrics_comparison()` - wykres porównujący metryki
+- `analyze_misclassifications()` - analiza i wizualizacja błędnych klasyfikacji
+- `generate_classification_report()` - raport tekstowy
+- `evaluate_per_class_performance()` - ranking klas według F1-score
+- `full_evaluation()` - kompleksowa ewaluacja (wszystkie powyższe)
+
+### 4. **prediction.py** - Predykcja na nowych obrazach
+- `preprocess_image()` - przygotowanie obrazu (resize, grayscale, normalizacja)
+- `predict_single_image()` - predykcja pojedynczego obrazu z wizualizacją
+- `predict_batch()` - predykcja wsadowa dla wielu obrazów
+- `predict_from_array()` - predykcja z numpy array
+- `predict_with_top_k()` - top-k najbardziej prawdopodobnych klas
+- `interactive_prediction()` - tryb interaktywny
+
+### 5. **main.py** - Punkt wejścia aplikacji
+Integruje wszystkie moduły i oferuje 4 tryby:
+- **train** - trening modelu z pełną wizualizacją i ewaluacją
+- **evaluate** - ewaluacja wytrenowanego modelu
+- **predict** - predykcja dla nowych obrazów (single/batch/interactive)
+- **visualize** - wizualizacja danych bez treningu
+
+## 🏗️ Architektura modelu CNN
+
+**Głęboka sieć z 5 blokami konwolucyjnymi:**
+
+```
+Blok 1: Conv2D(32) → Conv2D(32) → BatchNorm → MaxPool → Dropout(0.25)
+Blok 2: Conv2D(64) → Conv2D(64) → BatchNorm → MaxPool → Dropout(0.25)
+Blok 3: Conv2D(128) → Conv2D(128) → BatchNorm → MaxPool → Dropout(0.4)
+Blok 4: Conv2D(256) → BatchNorm → Dropout(0.4)
+Blok 5: Conv2D(512) → BatchNorm → Dropout(0.5)
+
+Warstwy FC:
+Flatten → Dense(512) → BatchNorm → Dropout(0.5)
+       → Dense(256) → BatchNorm → Dropout(0.5)
+       → Dense(10, softmax)
+```
+
+**Parametry treningu:**
+- Epochs: 50
+- Batch size: 64
+- Optimizer: Adam
+- Loss: Sparse Categorical Crossentropy
+- Validation split: 20%
+
+## 🚀 Szybki start
+
+### Instalacja zależności:
+```bash
+pip install -r requirements.txt
+```
+
+### Trening modelu:
+```bash
+python main.py train --epochs 50 --batch-size 64
+```
+
+### Ewaluacja:
+```bash
+python main.py evaluate
+```
+
+### Predykcja:
+```bash
+python main.py predict --image obraz.png
+python main.py predict --batch katalog_obrazow/
+python main.py predict --interactive
+```
+
+### Wizualizacja:
+```bash
+python main.py visualize
+```
+
+## 📊 Oczekiwane wyniki
+
+- **Accuracy**: 93-95%
+- **Precision (avg)**: 0.93-0.95
+- **Recall (avg)**: 0.93-0.95
+- **F1-Score (avg)**: 0.93-0.95
+
+## 📁 Wygenerowane pliki
+
+**Katalog `models/`:**
+- `fashion_mnist_model.keras` - wytrenowany model
+
+**Katalog `visualizations/`:**
+- `sample_images.png` - przykładowe obrazy
+- `class_distribution.png` - rozkład klas
+- `training_history.png` - krzywe treningu
+- `learning_rate_schedule.png` - harmonogram LR
+- `sample_predictions.png` - przykładowe predykcje
+- `confusion_matrix.png` - macierz pomyłek
+- `metrics_comparison.png` - porównanie metryk
+- `misclassifications.png` - błędne klasyfikacje
+- `feature_maps.png` - mapy cech CNN
+- `last_prediction.png` - ostatnia predykcja
+
+**Katalog `results/`:**
+- `classification_report.txt` - raport tekstowy z metrykami
+- `predictions.txt` - wyniki predykcji wsadowej
+
+## 📖 Pełna dokumentacja
+
+Szczegółowa dokumentacja użytkowania znajduje się w pliku **USAGE.md**
+
+## 🎯 Podsumowanie
+
+System został w pełni zaimplementowany zgodnie ze specyfikacją:
+✅ Głęboka architektura CNN (5 warstw konwolucyjnych)
+✅ Trening z 50 epokami, batch size 64
+✅ Wizualizacja danych i krzywych treningu
+✅ Szczegółowe metryki (precision, recall, F1)
+✅ Predykcja na nowych obrazach
+✅ Zapisywanie i wczytywanie modelu
+✅ Komentarze w języku polskim
+✅ Modułowa struktura kodu

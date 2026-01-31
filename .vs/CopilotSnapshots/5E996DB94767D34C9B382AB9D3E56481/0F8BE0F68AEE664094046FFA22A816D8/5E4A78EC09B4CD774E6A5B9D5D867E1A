@@ -1,0 +1,275 @@
+﻿"""
+Moduł do wizualizacji danych i wyników dla Fashion-MNIST
+Zawiera funkcje do wyświetlania obrazów, krzywych treningu i rozkładu klas
+"""
+
+import matplotlib.pyplot as plt
+import numpy as np
+from tensorflow.py import CLASS_NAMES
+import seaborn as sns
+
+
+def plot_sample_images(x_data, y_data, num_samples=25, title="Przykładowe obrazy"):
+    """
+    Wyświetla przykładowe obrazy z ich etykietami
+    
+    Args:
+        x_data: zbiór obrazów
+        y_data: etykiety obrazów
+        num_samples: liczba obrazów do wyświetlenia (domyślnie 25)
+        title: tytuł wykresu
+    """
+    # Wylosowanie indeksów
+    indices = np.random.choice(len(x_data), num_samples, replace=False)
+    
+    # Obliczenie siatki (kwadrat najbliższy num_samples)
+    grid_size = int(np.ceil(np.sqrt(num_samples)))
+    
+    plt.figure(figsize=(15, 15))
+    plt.suptitle(title, fontsize=16, fontweight='bold')
+    
+    for i, idx in enumerate(indices):
+        plt.subplot(grid_size, grid_size, i + 1)
+        
+        # Wyświetlenie obrazu
+        if x_data[idx].shape[-1] == 1:
+            plt.imshow(x_data[idx].squeeze(), cmap='gray')
+        else:
+            plt.imshow(x_data[idx])
+        
+        # Dodanie etykiety
+        plt.title(f"{CLASS_NAMES[y_data[idx]]}", fontsize=10)
+        plt.axis('off')
+    
+    plt.tight_layout()
+    plt.savefig('visualizations/sample_images.png', dpi=150, bbox_inches='tight')
+    print("Zapisano wizualizację przykładowych obrazów: visualizations/sample_images.png")
+    plt.show()
+
+
+def plot_class_distribution(y_train, y_val, y_test):
+    """
+    Wyświetla rozkład klas w zbiorach treningowym, walidacyjnym i testowym
+    
+    Args:
+        y_train: etykiety treningowe
+        y_val: etykiety walidacyjne
+        y_test: etykiety testowe
+    """
+    fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+    fig.suptitle('Rozkład klas w zbiorach danych', fontsize=16, fontweight='bold')
+    
+    datasets = [
+        (y_train, 'Zbiór treningowy', axes[0]),
+        (y_val, 'Zbiór walidacyjny', axes[1]),
+        (y_test, 'Zbiór testowy', axes[2])
+    ]
+    
+    for y_data, title, ax in datasets:
+        unique, counts = np.unique(y_data, return_counts=True)
+        
+        bars = ax.bar(unique, counts, color='steelblue', alpha=0.7, edgecolor='black')
+        ax.set_xlabel('Klasa', fontsize=12)
+        ax.set_ylabel('Liczba obrazów', fontsize=12)
+        ax.set_title(title, fontsize=14)
+        ax.set_xticks(unique)
+        ax.set_xticklabels([CLASS_NAMES[i] for i in unique], rotation=45, ha='right')
+        ax.grid(axis='y', alpha=0.3)
+        
+        # Dodanie wartości na słupkach
+        for bar in bars:
+            height = bar.get_height()
+            ax.text(bar.get_x() + bar.get_width()/2., height,
+                   f'{int(height)}',
+                   ha='center', va='bottom', fontsize=9)
+    
+    plt.tight_layout()
+    plt.savefig('visualizations/class_distribution.png', dpi=150, bbox_inches='tight')
+    print("Zapisano rozkład klas: visualizations/class_distribution.png")
+    plt.show()
+
+
+def plot_training_history(history, save_path='visualizations/training_history.png'):
+    """
+    Wyświetla krzywe dokładności i straty podczas treningu
+    
+    Args:
+        history: obiekt History z Keras (wynik model.fit())
+        save_path: ścieżka do zapisu wykresu
+    """
+    fig, axes = plt.subplots(1, 2, figsize=(15, 5))
+    fig.suptitle('Historia treningu modelu', fontsize=16, fontweight='bold')
+    
+    # Wykres dokładności
+    axes[0].plot(history.history['accuracy'], label='Dokładność treningowa', 
+                linewidth=2, marker='o', markersize=4)
+    axes[0].plot(history.history['val_accuracy'], label='Dokładność walidacyjna', 
+                linewidth=2, marker='s', markersize=4)
+    axes[0].set_xlabel('Epoka', fontsize=12)
+    axes[0].set_ylabel('Dokładność', fontsize=12)
+    axes[0].set_title('Dokładność modelu', fontsize=14)
+    axes[0].legend(loc='lower right', fontsize=11)
+    axes[0].grid(True, alpha=0.3)
+    
+    # Wykres straty
+    axes[1].plot(history.history['loss'], label='Strata treningowa', 
+                linewidth=2, marker='o', markersize=4)
+    axes[1].plot(history.history['val_loss'], label='Strata walidacyjna', 
+                linewidth=2, marker='s', markersize=4)
+    axes[1].set_xlabel('Epoka', fontsize=12)
+    axes[1].set_ylabel('Strata', fontsize=12)
+    axes[1].set_title('Strata modelu', fontsize=14)
+    axes[1].legend(loc='upper right', fontsize=11)
+    axes[1].grid(True, alpha=0.3)
+    
+    plt.tight_layout()
+    plt.savefig(save_path, dpi=150, bbox_inches='tight')
+    print(f"Zapisano historię treningu: {save_path}")
+    plt.show()
+    
+    # Wyświetlenie statystyk
+    print("\n" + "="*50)
+    print("PODSUMOWANIE TRENINGU")
+    print("="*50)
+    print(f"Najlepsza dokładność treningowa: {max(history.history['accuracy']):.4f}")
+    print(f"Najlepsza dokładność walidacyjna: {max(history.history['val_accuracy']):.4f}")
+    print(f"Końcowa strata treningowa: {history.history['loss'][-1]:.4f}")
+    print(f"Końcowa strata walidacyjna: {history.history['val_loss'][-1]:.4f}")
+    print(f"Liczba epok: {len(history.history['loss'])}")
+    print("="*50)
+
+
+def plot_sample_predictions(model, x_test, y_test, num_samples=15):
+    """
+    Wyświetla przykładowe predykcje modelu wraz z prawdziwymi etykietami
+    
+    Args:
+        model: wytrenowany model
+        x_test: obrazy testowe
+        y_test: prawdziwe etykiety
+        num_samples: liczba przykładów do wyświetlenia
+    """
+    # Wylosowanie indeksów
+    indices = np.random.choice(len(x_test), num_samples, replace=False)
+    
+    # Predykcje
+    predictions = model.predict(x_test[indices], verbose=0)
+    predicted_classes = np.argmax(predictions, axis=1)
+    
+    # Obliczenie siatki
+    grid_size = int(np.ceil(np.sqrt(num_samples)))
+    
+    plt.figure(figsize=(15, 15))
+    plt.suptitle('Przykładowe predykcje modelu', fontsize=16, fontweight='bold')
+    
+    for i, idx in enumerate(indices):
+        plt.subplot(grid_size, grid_size, i + 1)
+        
+        # Wyświetlenie obrazu
+        plt.imshow(x_test[idx].squeeze(), cmap='gray')
+        
+        # Sprawdzenie czy predykcja poprawna
+        true_label = y_test[idx]
+        pred_label = predicted_classes[i]
+        confidence = predictions[i][pred_label] * 100
+        
+        color = 'green' if true_label == pred_label else 'red'
+        
+        title = f"Prawda: {CLASS_NAMES[true_label]}\n"
+        title += f"Predykcja: {CLASS_NAMES[pred_label]}\n"
+        title += f"Pewność: {confidence:.1f}%"
+        
+        plt.title(title, fontsize=9, color=color, fontweight='bold')
+        plt.axis('off')
+    
+    plt.tight_layout()
+    plt.savefig('visualizations/sample_predictions.png', dpi=150, bbox_inches='tight')
+    print("Zapisano przykładowe predykcje: visualizations/sample_predictions.png")
+    plt.show()
+
+
+def plot_learning_rate_schedule(history):
+    """
+    Wyświetla harmonogram learning rate jeśli był używany
+    
+    Args:
+        history: obiekt History z Keras
+    """
+    if 'lr' in history.history:
+        plt.figure(figsize=(10, 5))
+        plt.plot(history.history['lr'], linewidth=2, marker='o', markersize=4)
+        plt.xlabel('Epoka', fontsize=12)
+        plt.ylabel('Learning Rate', fontsize=12)
+        plt.title('Harmonogram Learning Rate', fontsize=14, fontweight='bold')
+        plt.grid(True, alpha=0.3)
+        plt.yscale('log')
+        
+        plt.tight_layout()
+        plt.savefig('visualizations/learning_rate_schedule.png', dpi=150, bbox_inches='tight')
+        print("Zapisano harmonogram learning rate: visualizations/learning_rate_schedule.png")
+        plt.show()
+    else:
+        print("Brak danych o learning rate w historii treningu.")
+
+
+def visualize_feature_maps(model, image, layer_names=None):
+    """
+    Wizualizuje mapy cech (feature maps) z warstw konwolucyjnych
+    
+    Args:
+        model: wytrenowany model
+        image: pojedynczy obraz do analizy (28, 28, 1)
+        layer_names: nazwy warstw do wizualizacji (None = wszystkie warstwy Conv2D)
+    """
+    from tensorflow.keras import models as keras_models
+    
+    # Jeśli nie podano nazw warstw, wybierz wszystkie Conv2D
+    if layer_names is None:
+        layer_names = [layer.name for layer in model.layers 
+                      if 'conv' in layer.name][:5]  # Pierwsze 5 warstw konwolucyjnych
+    
+    # Utworzenie modelu do ekstrakcji cech
+    outputs = [model.get_layer(name).output for name in layer_names]
+    feature_model = keras_models.Model(inputs=model.input, outputs=outputs)
+    
+    # Uzyskanie map cech
+    feature_maps = feature_model.predict(np.expand_dims(image, axis=0), verbose=0)
+    
+    # Wizualizacja
+    num_layers = len(layer_names)
+    fig, axes = plt.subplots(1, num_layers + 1, figsize=(20, 4))
+    fig.suptitle('Wizualizacja map cech (Feature Maps)', fontsize=16, fontweight='bold')
+    
+    # Oryginalny obraz
+    axes[0].imshow(image.squeeze(), cmap='gray')
+    axes[0].set_title('Obraz\nwejściowy', fontsize=10)
+    axes[0].axis('off')
+    
+    # Mapy cech z każdej warstwy
+    for i, (feature_map, layer_name) in enumerate(zip(feature_maps, layer_names)):
+        # Wybierz pierwszy kanał z mapy cech
+        ax = axes[i + 1]
+        ax.imshow(feature_map[0, :, :, 0], cmap='viridis')
+        ax.set_title(f'{layer_name}\n{feature_map.shape[1:3]}', fontsize=10)
+        ax.axis('off')
+    
+    plt.tight_layout()
+    plt.savefig('visualizations/feature_maps.png', dpi=150, bbox_inches='tight')
+    print("Zapisano wizualizację map cech: visualizations/feature_maps.png")
+    plt.show()
+
+
+if __name__ == "__main__":
+    import os
+    
+    # Utworzenie katalogu na wizualizacje
+    os.makedirs('visualizations', exist_ok=True)
+    
+    print("Moduł wizualizacji gotowy do użycia!")
+    print("\nDostępne funkcje:")
+    print("  - plot_sample_images(): wyświetla przykładowe obrazy")
+    print("  - plot_class_distribution(): rozkład klas")
+    print("  - plot_training_history(): krzywe treningu")
+    print("  - plot_sample_predictions(): przykładowe predykcje")
+    print("  - plot_learning_rate_schedule(): harmonogram LR")
+    print("  - visualize_feature_maps(): mapy cech CNN")

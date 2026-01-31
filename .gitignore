@@ -1,0 +1,70 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# TensorFlow/Keras
+*.h5
+*.keras
+*.pb
+*.ckpt
+*.tflite
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Dataset cache
+*.tfrecord
+*.cache
+
+# Logs
+logs/
+*.log
+
+# Katalogi projektu
+models/*.keras
+models/*.h5
+visualizations/*.png
+visualizations/*.jpg
+results/*.txt
+results/*.csv
+
+# Ale zachowaj strukturę katalogów
+!models/.gitkeep
+!visualizations/.gitkeep
+!results/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak

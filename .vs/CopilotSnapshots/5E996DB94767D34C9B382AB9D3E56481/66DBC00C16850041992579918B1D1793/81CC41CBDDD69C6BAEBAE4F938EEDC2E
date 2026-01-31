@@ -1,0 +1,11 @@
+﻿# Wymagania dla projektu Fashion-MNIST
+# UWAGA: Python 3.13 wymaga TensorFlow 2.20.0+
+# Jesli masz problemy z instalacja, przeczytaj INSTALL_FIX.md
+
+tensorflow>=2.20.0
+numpy>=1.24.0
+matplotlib>=3.7.0
+scikit-learn>=1.3.0
+seaborn>=0.12.0
+pillow>=10.0.0
+

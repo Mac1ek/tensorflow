@@ -1,0 +1,79 @@
+﻿1. Wprowadzenie
+
+Celem projektu jest praktyczne zastosowanie metod uczenia głębokiego (Deep Learning)
+do rozwiązania problemu rozpoznawania obiektów na obrazach. W ostatnich latach analiza
+obrazu stała się jednym z najważniejszych kierunków rozwoju sztucznej inteligencji, ponieważ
+pozwala automatyzować zadania, które wcześniej wymagały oceny człowieka (np. klasyfikacja
+produktów, wykrywanie wad, identyfikacja obiektów w monitoringu). W ramach tego
+sprawozdania skupiono się na zadaniu automatycznej klasyfikacji obrazów odzieży – na
+podstawie obrazu wejściowego model ma przewidzieć, jakiego typu element garderoby
+przedstawia grafika.
+Wybrane podejście opiera się na Konwolucyjnych Sieciach Neuronowych (CNN), które są
+standardem w zadaniach wizji komputerowej. CNN potrafią automatycznie uczyć się cech
+obrazu (krawędzie, kształty, tekstury, bardziej złożone wzorce) bez konieczności ręcznego
+projektowania deskryptorów. W raporcie przedstawiono: definicję problemu, zastosowane
+narzędzia, ogólny przebieg przygotowania danych i budowy modelu oraz sposób oceny
+skuteczności.
+Z perspektywy praktycznej, tego typu klasyfikacja ma szerokie zastosowanie m.in. w:
+• e-commerce (automatyczne tagowanie i kategoryzacja produktów, kontrola jakości
+zdjęć),
+• logistyce i magazynach (rozpoznawanie typów obiektów na taśmach produkcyjnych),
+• systemach rekomendacji (łączenie rozpoznanej kategorii z profilem użytkownika),
+• automatyzacji procesów biznesowych (szybsza i bardziej spójna klasyfikacja zasobów
+wizualnych).
+
+2. Definicja problemu
+
+Opis problemu:
+Zadanie polega na zbudowaniu modelu, który dla obrazu wejściowego (bitmapy) przypisze
+jedną etykietę z określonego zbioru klas. W rozważanym przypadku obraz przedstawia
+element odzieży (np. koszulka, spodnie, but). Model otrzymuje obraz w postaci macierzy
+pikseli i ma zwrócić najbardziej prawdopodobną kategorię.
+Rodzaj problemu:
+Jest to nadzorowana klasyfikacja wieloklasowa (multi-class supervised classification):
+• nadzorowana, ponieważ dysponujemy etykietami “prawidłowych odpowiedzi” dla
+obrazów treningowych,
+• wieloklasowa, ponieważ model wybiera jedną z wielu klas (nie tylko “tak/nie”).
+Wejście i wyjście modelu (intuicyjnie):
+• Wejście: obraz (np. w skali szarości) o ustalonym rozmiarze, zamieniony na wartości
+liczbowe (piksele).
+• Wyjście: wektor prawdopodobieństw (po jednym dla każdej klasy), a decyzją jest klasa
+o największym prawdopodobieństwie.
+Dlaczego to zadanie jest istotne?
+Klasyfikacja obrazów jest podstawą wielu systemów opartych o AI. W kontekście odzieży i
+produktów:
+• ręczna kategoryzacja jest czasochłonna i podatna na błędy,
+• automatyczna klasyfikacja przyspiesza procesy i poprawia spójność danych,
+• umożliwia skalowanie systemu (duże sklepy, duże katalogi zdjęć).
+Najważniejsze wyzwania problemu:
+• obrazy mogą być niskiej jakości lub o niskiej rozdzielczości,
+• klasy mogą być wizualnie podobne (np. koszula vs. t-shirt, but sportowy vs. półbut),
+• model może się przeuczać (overfitting), jeśli jest zbyt złożony względem danych,
+• konieczne jest odpowiednie przygotowanie danych (np. normalizacja), aby uczenie
+było stabilne.
+Kryterium sukcesu:
+Model uznaje się za skuteczny, jeśli osiąga wysoką jakość predykcji na danych niewidzianych
+wcześniej (zbiór testowy), mierzonych metrykami typu accuracy oraz (opcjonalnie)
+precision/recall/F1 dla poszczególnych klas.
+
+
+3. Użyte narzędzia i biblioteki
+
+W projekcie wykorzystano framework TensorFlow, który stanowi kompletne środowisko do
+budowy, trenowania oraz uruchamiania modeli uczenia maszynowego, w szczególności sieci
+neuronowych. TensorFlow umożliwia przeprowadzenie całego procesu w jednym ekosystemie:
+od wczytania danych, przez przygotowanie wejścia i definicję architektury modelu, aż po
+trenowanie, walidację oraz ocenę jakości działania.
+W ramach TensorFlow wykorzystano jego moduły przeznaczone do uczenia głębokiego, które
+pozwalają:
+• definiować warstwy sieci (np. warstwy konwolucyjne, w pełni połączone, normalizację,
+dropout),
+• konfigurować proces uczenia (funkcja straty, optymalizator, metryki, liczba epok,
+rozmiar batcha),
+• trenować model na zbiorze treningowym i monitorować wynik na zbiorze
+walidacyjnym,
+• zapisywać oraz wczytywać wytrenowany model w celu późniejszych testów lub
+wdrożenia.
+Dobór TensorFlow uzasadniono tym, że jest to rozwiązanie powszechnie stosowane w
+praktyce, dobrze udokumentowane, skalowalne oraz wspierane sprzętowo (CPU/GPU), co
+ułatwia zarówno eksperymenty, jak i ewentualną rozbudowę projektu w przyszłości.

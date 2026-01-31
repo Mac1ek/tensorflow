@@ -1,0 +1,189 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Projects\\tensorflow\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|D:\\Projects\\tensorflow\\INSTALL_FIX.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|solutionrelative:INSTALL_FIX.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|D:\\Projects\\tensorflow\\JAK_TESTOWAC_ZDJECIA.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|solutionrelative:JAK_TESTOWAC_ZDJECIA.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|D:\\Projects\\tensorflow\\test_image.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|solutionrelative:test_image.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|D:\\Projects\\tensorflow\\main.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|solutionrelative:main.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|D:\\Projects\\tensorflow\\requirements.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|solutionrelative:requirements.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|D:\\Projects\\tensorflow\\prediction.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|solutionrelative:prediction.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|D:\\Projects\\tensorflow\\evaluation.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|solutionrelative:evaluation.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|D:\\Projects\\tensorflow\\visualization.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|solutionrelative:visualization.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|D:\\Projects\\tensorflow\\test_basic.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{1A38C4DE-6A6E-4B67-9CEF-4D3B872248C6}|tensorflow.pyproj|solutionrelative:test_basic.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 7,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:3:0:{e8b06f52-6d01-11d2-aa7d-00c04f990343}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:2:0:{e8b06f52-6d01-11d2-aa7d-00c04f990343}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{e8b06f52-6d01-11d2-aa7d-00c04f990343}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "JAK_TESTOWAC_ZDJECIA.md",
+              "DocumentMoniker": "D:\\Projects\\tensorflow\\JAK_TESTOWAC_ZDJECIA.md",
+              "RelativeDocumentMoniker": "JAK_TESTOWAC_ZDJECIA.md",
+              "ToolTip": "D:\\Projects\\tensorflow\\JAK_TESTOWAC_ZDJECIA.md",
+              "RelativeToolTip": "JAK_TESTOWAC_ZDJECIA.md",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAJwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-01-26T20:55:45.328Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "test_image.py",
+              "DocumentMoniker": "D:\\Projects\\tensorflow\\test_image.py",
+              "RelativeDocumentMoniker": "test_image.py",
+              "ToolTip": "D:\\Projects\\tensorflow\\test_image.py",
+              "RelativeToolTip": "test_image.py",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAALMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-01-26T20:55:22.317Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "requirements.txt",
+              "DocumentMoniker": "D:\\Projects\\tensorflow\\requirements.txt",
+              "RelativeDocumentMoniker": "requirements.txt",
+              "ToolTip": "D:\\Projects\\tensorflow\\requirements.txt",
+              "RelativeToolTip": "requirements.txt",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-01-26T20:35:52.211Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "INSTALL_FIX.md",
+              "DocumentMoniker": "D:\\Projects\\tensorflow\\INSTALL_FIX.md",
+              "RelativeDocumentMoniker": "INSTALL_FIX.md",
+              "ToolTip": "D:\\Projects\\tensorflow\\INSTALL_FIX.md",
+              "RelativeToolTip": "INSTALL_FIX.md",
+              "ViewState": "AgIAADQAAAAAAAAAAAASwGcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-01-26T20:35:45.067Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "main.py",
+              "DocumentMoniker": "D:\\Projects\\tensorflow\\main.py",
+              "RelativeDocumentMoniker": "main.py",
+              "ToolTip": "D:\\Projects\\tensorflow\\main.py",
+              "RelativeToolTip": "main.py",
+              "ViewState": "AgIAADYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-01-26T20:35:27.285Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "prediction.py",
+              "DocumentMoniker": "D:\\Projects\\tensorflow\\prediction.py",
+              "RelativeDocumentMoniker": "prediction.py",
+              "ToolTip": "D:\\Projects\\tensorflow\\prediction.py",
+              "RelativeToolTip": "prediction.py",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-01-26T20:35:07.206Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "evaluation.py",
+              "DocumentMoniker": "D:\\Projects\\tensorflow\\evaluation.py",
+              "RelativeDocumentMoniker": "evaluation.py",
+              "ToolTip": "D:\\Projects\\tensorflow\\evaluation.py",
+              "RelativeToolTip": "evaluation.py",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAAAAEAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-01-26T20:34:52.153Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "visualization.py",
+              "DocumentMoniker": "D:\\Projects\\tensorflow\\visualization.py",
+              "RelativeDocumentMoniker": "visualization.py",
+              "ToolTip": "D:\\Projects\\tensorflow\\visualization.py",
+              "RelativeToolTip": "visualization.py",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAABkAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-01-26T20:34:35.5Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "test_basic.py",
+              "DocumentMoniker": "D:\\Projects\\tensorflow\\test_basic.py",
+              "RelativeDocumentMoniker": "test_basic.py",
+              "ToolTip": "D:\\Projects\\tensorflow\\test_basic.py",
+              "RelativeToolTip": "test_basic.py",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-01-26T20:27:17.014Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
